@@ -1,0 +1,5 @@
+Ski, descriere 1, true
+Inot, descriere 2, false
+Protectie, descriere 3, true
+Copii, descriere 4, false
+Adulti, descriere 5, true

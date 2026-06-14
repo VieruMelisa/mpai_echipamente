@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Lista Cereri </h1>
+<h3> Filtru Cereri</h3>
+<form method="get" action="/admin">
+    <select name="stare">
+        <option value="">Toate</option>
+        <option value="CERUTA">CERUTA</option>
+        <option value="APROBATA">APROBATA</option>
+        <option value="PRELUATA">PRELUATA</option>
+        <option value="RETURNATA">RETURNATA</option>
+        <option value="RESPINSA">RESPINSA</option>
+    </select>
+    <button type="submit">Filtreaza</button>
+</form>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Data</th>
+        <th>Nume Client</th>
+        <th>Nume Echipament</th>
+        <th>Stare programare</th>
+    </tr>
+    <tr th:each="p : ${cereri}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.data}"></td>
+        <td th:text="${p.numeClient}"></td>
+        <td th:text="${p.numeEchipament}"></td>
+        <td>
+            <form th:action="@{/programari/status/{id}(id=${p.id})}" method="post">
+                <select name="stare" onchange="this.form.submit()">
+                    <option value="CERUTA" th:selected="${p.stare.name() == 'CERUTA'}">CERUTA</option>
+                    <option value="APROBATA" th:selected="${p.stare.name() == 'APROBATA'}">APROBATA</option>
+                    <option value="PRELUATA" th:selected="${p.stare.name() == 'PRELUATA'}">PRELUATA</option>
+                    <option value="RETURNATA" th:selected="${p.stare.name() == 'RETURNATA'}">RETURNATA</option>
+                    <option value="RESPINSA" th:selected="${p.stare.name() == 'RESPINSA'}">RESPINSA</option>
+                </select>
+            </form>
+        </td>
+
+    </tr>
+</table>
+<h1>Lista Echipamente din fisier txt</h1>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nume</th>
+        <th>Descriere</th>
+        <th>Disponibil</th>
+    </tr>
+    <tr th:each="p : ${echipamente}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.nume}"></td>
+        <td th:text="${p.descriere}"></td>
+        <td th:text="${p.disponibil}"></td>
+    </tr>
+</table>
+</body>
+</html>

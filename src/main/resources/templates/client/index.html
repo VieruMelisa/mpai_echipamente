@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Lista Clienti din fisier txt</h1>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Nume</th>
+        <th>Email</th>
+    </tr>
+    <tr th:each="p : ${clienti}">
+        <td>
+            <a th:href="@{/clienti/{id}(id=${p.id})}"
+               th:text="${p.id}">
+            </a>
+        </td>
+        <td th:text="${p.nume}"></td>
+        <td th:text="${p.email}"></td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,5 @@
+12 iunie, 1, 2, CERUTA
+12 iulie, 2, 1, APROBATA
+12 august, 3, 3, PRELUATA
+12 sept, 4, 4, RETURNATA
+12 nov, 5, 5, RESPINSA

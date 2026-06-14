@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Cerere Noua</h1>
+<form th:action="@{/cerere/create}" th:object="${cerereRequest}" method="post">
+
+    <label>Client:</label>
+    <select th:field="*{clientId}">
+        <option th:each="p : ${client}"
+                th:value="${p.id}"
+                th:text="${p.nume}">
+        </option>
+    </select>
+    <br/>
+
+    <label>Echipamnet:</label>
+    <select th:field="*{echipamentId}">
+        <option th:each="m : ${echipamanete}"
+                th:value="${m.id}"
+                th:text="${m.nume}">
+        </option>
+    </select>
+    <br/>
+
+    <label>Data:</label>
+    <input type="text" th:field="*{data}"/>
+    <br/>
+    <br/>
+
+    <button type="submit">Salveaza</button>
+</form>
+<a href="/client/${client.id}">Inapoi</a>
+</body>
+</html>

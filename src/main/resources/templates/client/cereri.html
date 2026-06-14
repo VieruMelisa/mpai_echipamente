@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Lista Cereri </h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Data</th>
+        <th>Client</th>
+        <th>Echipament</th>
+        <th>Stare</th>
+    </tr>
+    <tr th:each="p : ${cereri}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.data}"></td>
+        <td th:text="${p.numeClient}"></td>
+        <td th:text="${p.numeEchipament}"></td>
+        <td th:text="${p.stare}"></td>
+        <td>
+            <form th:action="@{/cerere/anuleaza/{id}(id=${p.id})}" method="post">
+                <button type="submit">Anuleaza</button>
+            </form>
+
+        </td>
+    </tr>
+</table>
+<a href="/cerere/create">Adauga cerere</a>
+</body>
+</html>
